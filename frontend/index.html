@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discipline OS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header Banner -->
+    <header class="banner">
+      <div class="banner-overlay"></div>
+      <div class="banner-content">
+        <span class="japanese-text">規律</span>
+      </div>
+    </header>
+
+    <!-- Title Section -->
+    <section class="title-section">
+      <div class="title-wrapper">
+        <h1 class="main-title">Disciplined</h1>
+        <p class="subtitle">A system for people who want control and clarity, not motivation</p>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="search-toggle" title="Search">
+          <i class="fas fa-search"></i>
+        </button>
+        <button class="icon-btn" id="filter-toggle" title="Filter">
+          <i class="fas fa-filter"></i>
+        </button>
+        <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+          <i class="fas fa-moon" id="theme-icon"></i>
+        </button>
+        <button class="icon-btn" id="settings-toggle" title="Settings">
+          <i class="fas fa-cog"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Search Bar (Hidden by default) -->
+    <div class="search-bar" id="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" id="search-input" placeholder="Search habits...">
+      <button class="search-close" id="search-close">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Left Sidebar - Daily Habits -->
+      <aside class="sidebar">
+        <div class="card habits-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-icon">📅</span>
+              <h2>TODAY</h2>
+            </div>
+            <span class="date-badge" id="current-date"></span>
+          </div>
+
+          <div class="habits-list" id="daily-habits">
+            <!-- Habits will be rendered here -->
+          </div>
+
+          <div class="progress-section">
+            <div class="progress-header">
+              <span>Daily Progress</span>
+              <span class="progress-percentage" id="daily-progress-text">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="daily-progress-fill"></div>
+            </div>
+          </div>
+
+          <button class="add-habit-btn" id="add-habit-btn">
+            <i class="fas fa-plus"></i>
+            <span>Add Habit</span>
+          </button>
+        </div>
+
+        <!-- Quote Card -->
+        <div class="card quote-card">
+          <div class="quote-icon">🎯</div>
+          <p class="quote-text" id="quote-text">"Discipline is the bridge between goals and accomplishment."</p>
+          <span class="quote-author">— Jim Rohn</span>
+        </div>
+
+        <!-- Stats Card -->
+        <div class="card stats-card">
+          <h3>Statistics</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value" id="stat-streak">0</span>
+              <span class="stat-label">Day Streak</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-week-avg">0%</span>
+              <span class="stat-label">Week Avg</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-best">0%</span>
+              <span class="stat-label">Best Day</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-total">0</span>
+              <span class="stat-label">Completed</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Section - Weekly Tracker -->
+      <section class="main-section">
+        <div class="card weekly-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-icon">📊</span>
+              <h2>This Week</h2>
+            </div>
+            <div class="week-nav">
+              <button class="nav-btn" id="prev-week">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <span class="week-label" id="week-label">This Week</span>
+              <button class="nav-btn" id="next-week">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="weekly-table" id="weekly-table">
+              <thead>
+                <tr>
+                  <th class="date-col">Date</th>
+                  <th class="habit-col" title="7-8 hrs sleep"><span class="habit-icon">😴</span></th>
+                  <th class="habit-col" title="Eat healthy"><span class="habit-icon">🥗</span></th>
+                  <th class="habit-col" title="Gym"><span class="habit-icon">💪</span></th>
+                  <th class="habit-col" title="Drink 2L water"><span class="habit-icon">💧</span></th>
+                  <th class="habit-col" title="Study"><span class="habit-icon">📚</span></th>
+                  <th class="habit-col" title="No alcohol"><span class="habit-icon">🚫</span></th>
+                  <th class="habit-col" title="Social media ≤90min"><span class="habit-icon">📱</span></th>
+                  <th class="habit-col" title="No porn"><span class="habit-icon">🧠</span></th>
+                  <th class="habit-col" title="Plan tomorrow"><span class="habit-icon">📝</span></th>
+                  <th class="progress-col">Progress</th>
+                </tr>
+              </thead>
+              <tbody id="weekly-body">
+                <!-- Weekly data will be rendered here -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Weekly Summary -->
+          <div class="weekly-summary">
+            <div class="summary-item">
+              <span class="summary-label">Weekly Average</span>
+              <div class="summary-progress">
+                <div class="progress-bar">
+                  <div class="progress-fill" id="weekly-avg-fill" style="width: 0%"></div>
+                </div>
+                <span class="summary-value" id="weekly-avg-text">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Habit Legend -->
+        <div class="card legend-card">
+          <h3>Habit Legend</h3>
+          <div class="legend-grid" id="legend-grid">
+            <!-- Legend items will be rendered here -->
+          </div>
+        </div>
+
+        <!-- Notes Section -->
+        <div class="card notes-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-icon">📝</span>
+              <h2>Daily Notes</h2>
+            </div>
+            <button class="save-btn" id="save-notes">
+              <i class="fas fa-save"></i> Save
+            </button>
+          </div>
+          <textarea 
+            id="daily-notes" 
+            placeholder="Write your thoughts, reflections, or plans for the day..."
+          ></textarea>
+        </div>
+      </section>
+    </main>
+
+    <!-- Add Habit Modal -->
+    <div class="modal-overlay" id="habit-modal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2><i class="fas fa-plus-circle"></i> Add New Habit</h2>
+          <button class="modal-close" id="modal-close">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <form id="habit-form">
+          <div class="form-group">
+            <label for="habit-name">Habit Name</label>
+            <input type="text" id="habit-name" placeholder="e.g., Morning meditation" required>
+          </div>
+          <div class="form-group">
+            <label for="habit-icon">Icon</label>
+            <div class="icon-picker" id="icon-picker">
+              <button type="button" class="icon-option active" data-icon="🎯">🎯</button>
+              <button type="button" class="icon-option" data-icon="💪">💪</button>
+              <button type="button" class="icon-option" data-icon="📚">📚</button>
+              <button type="button" class="icon-option" data-icon="🧘">🧘</button>
+              <button type="button" class="icon-option" data-icon="🏃">🏃</button>
+              <button type="button" class="icon-option" data-icon="💧">💧</button>
+              <button type="button" class="icon-option" data-icon="🥗">🥗</button>
+              <button type="button" class="icon-option" data-icon="😴">😴</button>
+              <button type="button" class="icon-option" data-icon="📱">📱</button>
+              <button type="button" class="icon-option" data-icon="🧠">🧠</button>
+              <button type="button" class="icon-option" data-icon="✍️">✍️</button>
+              <button type="button" class="icon-option" data-icon="🎨">🎨</button>
+              <button type="button" class="icon-option" data-icon="🎵">🎵</button>
+              <button type="button" class="icon-option" data-icon="🚫">🚫</button>
+              <button type="button" class="icon-option" data-icon="⏰">⏰</button>
+              <button type="button" class="icon-option" data-icon="🌅">🌅</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="habit-category">Category</label>
+            <select id="habit-category">
+              <option value="health">🏥 Health</option>
+              <option value="fitness">💪 Fitness</option>
+              <option value="productivity">📈 Productivity</option>
+              <option value="mindfulness">🧘 Mindfulness</option>
+              <option value="learning">📚 Learning</option>
+              <option value="social">👥 Social</option>
+              <option value="avoid">🚫 Avoid</option>
+            </select>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="modal-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-plus"></i> Add Habit
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+      <i class="toast-icon"></i>
+      <span class="toast-message"></span>
+    </div>
+
+    <!-- Floating Action Button (Mobile) -->
+    <button class="fab" id="fab">
+      <i class="fas fa-plus"></i>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

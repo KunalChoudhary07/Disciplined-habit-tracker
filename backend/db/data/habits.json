@@ -1,0 +1,68 @@
+{
+  "habits": [
+    {
+      "id": 1,
+      "name": "7-8 hrs sleep",
+      "icon": "😴",
+      "category": "health",
+      "createdAt": "2026-04-08T08:13:37.809Z"
+    },
+    {
+      "id": 2,
+      "name": "Eat healthy meals",
+      "icon": "🥗",
+      "category": "health",
+      "createdAt": "2026-04-08T08:13:37.810Z"
+    },
+    {
+      "id": 3,
+      "name": "Gym",
+      "icon": "💪",
+      "category": "fitness",
+      "createdAt": "2026-04-08T08:13:37.810Z"
+    },
+    {
+      "id": 4,
+      "name": "Drink 2L water",
+      "icon": "💧",
+      "category": "health",
+      "createdAt": "2026-04-08T08:13:37.810Z"
+    },
+    {
+      "id": 5,
+      "name": "Study",
+      "icon": "📚",
+      "category": "learning",
+      "createdAt": "2026-04-08T08:13:37.810Z"
+    },
+    {
+      "id": 6,
+      "name": "No alcohol",
+      "icon": "🚫",
+      "category": "avoid",
+      "createdAt": "2026-04-08T08:13:37.810Z"
+    },
+    {
+      "id": 7,
+      "name": "Social media ≤90min",
+      "icon": "📱",
+      "category": "avoid",
+      "createdAt": "2026-04-08T08:13:37.810Z"
+    },
+    {
+      "id": 8,
+      "name": "No porn",
+      "icon": "🧠",
+      "category": "avoid",
+      "createdAt": "2026-04-08T08:13:37.810Z"
+    },
+    {
+      "id": 9,
+      "name": "Plan tomorrow's tasks",
+      "icon": "📝",
+      "category": "productivity",
+      "createdAt": "2026-04-08T08:13:37.810Z"
+    }
+  ],
+  "lastId": 9
+}
